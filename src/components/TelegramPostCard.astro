@@ -1,6 +1,7 @@
 ---
 import { formatDate } from '@/utils/data.util';
 import { buildTextPreview } from '@/utils/markdown-text.util';
+import { isVideoMedia } from '@/utils/telegram-media.util';
 import { extractTelegramTagsFromMarkdown } from '@/utils/telegram-tags.util';
 import TelegramReactions from './TelegramReactions.astro';
 import Tags from './Tags.astro';
@@ -16,7 +17,6 @@ const postTags = extractTelegramTagsFromMarkdown(rawPostContent);
 
 const mediaList: string[] = Array.isArray(post.frontmatter.media) ? post.frontmatter.media : [];
 const mediaCount = mediaList.length;
-const isVideoMedia = (src: string) => /\.(mp4|mov|webm|m4v|ogg)(?:[?#].*)?$/i.test(src);
 const previewImage = mediaList.find((src) => !isVideoMedia(src));
 const hasPreviewImage = Boolean(previewImage);
 const hasViews = Boolean(post.frontmatter.views);

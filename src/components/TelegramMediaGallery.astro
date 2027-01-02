@@ -1,4 +1,6 @@
 ---
+import { isVideoMedia } from '@/utils/telegram-media.util';
+
 interface Props {
   media: string[];
   alt?: string;
@@ -41,10 +43,6 @@ const calculateGridLayout = (count: number): number[] => {
 
 const gridLayout = calculateGridLayout(media.length);
 
-const isVideo = (src: string) => {
-  return src.match(/\.(mp4|webm|ogg)$/i);
-};
-
 // Build rows based on layout
 const buildRows = () => {
   const rows: string[][] = [];
@@ -72,7 +70,7 @@ const mediaJson = JSON.stringify(media);
           const mediaIndex = gridLayout.slice(0, rowIndex).reduce((a, b) => a + b, 0) + colIndex;
           return (
             <div class={`relative overflow-hidden rounded-lg bg-stone-200 dark:bg-stone-800 ${isSingleMedia ? 'flex min-h-[14rem] items-center justify-center' : 'aspect-square'}`}>
-              {isVideo(src) ? (
+              {isVideoMedia(src) ? (
                 <video
                   src={src}
                   controls
@@ -140,7 +138,7 @@ const mediaJson = JSON.stringify(media);
               type="button"
               aria-label={`View media ${index + 1}`}
             >
-              {isVideo(src) ? (
+              {isVideoMedia(src) ? (
                 <>
                   <video
                     src={src}
@@ -176,7 +174,7 @@ const mediaJson = JSON.stringify(media);
         {media.map((src, index) => (
           <div class="carousel-item min-w-full snap-center">
             <div class="relative overflow-hidden rounded-lg">
-              {isVideo(src) ? (
+              {isVideoMedia(src) ? (
                 <button
                   class="lightbox-trigger h-full w-full cursor-pointer relative"
                   data-index={index}
@@ -249,6 +247,8 @@ const mediaJson = JSON.stringify(media);
 </style>
 
 <script>
+  import { isVideoMedia } from '@/utils/telegram-media.util';
+
   // Track if lightbox has been initialized to prevent duplicates
   let lightboxInitialized = false;
 
@@ -309,10 +309,6 @@ const mediaJson = JSON.stringify(media);
 
     let currentIndex = 0;
 
-    const isVideo = (src: string) => {
-      return src.match(/\.(mp4|webm|ogg)$/i);
-    };
-
     const showMedia = (index: number) => {
       if (index >= 0 && index < media.length) {
         currentIndex = index;
@@ -323,7 +319,7 @@ const mediaJson = JSON.stringify(media);
         const src = media[index];
         if (!src) return;
 
-        const mediaType = isVideo(src) ? 'video' : 'image';
+        const mediaType = isVideoMedia(src) ? 'video' : 'image';
         
         // Clear container and create new element
         container.innerHTML = '';
